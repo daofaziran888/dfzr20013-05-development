@@ -15,6 +15,20 @@
       </div>
     </header>
 
+    <RouterLink
+      v-if="meta.key === 'post_wedding'"
+      to="/withdrawal"
+      class="withdrawal-entry"
+      data-testid="withdrawal-entry-link"
+    >
+      <span class="withdrawal-entry-text">
+        <strong>撤场交接入口</strong>
+        按实际出库批次发布归还装车单，车单看板按车次展示待装 / 已装上 / 租方已签收箱件；
+        布置工程凭搭建验收与箱号校验放行，租方签收实际交还数后仓库才销账，预留箱不随批次扣减。
+      </span>
+      <span class="withdrawal-entry-cta">进入撤场交接看板 →</span>
+    </RouterLink>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -192,3 +206,37 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.withdrawal-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid #175849;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 4px 0 16px;
+  text-decoration: none;
+  color: #192e27;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.withdrawal-entry:hover {
+  box-shadow: 0 8px 24px rgb(23 60 50 / 12%);
+  transform: translateY(-1px);
+}
+.withdrawal-entry-text { font-size: 13px; line-height: 1.7; color: #50665e; }
+.withdrawal-entry-text strong { display: block; font-size: 15px; color: #163e32; }
+.withdrawal-entry-cta {
+  flex: none;
+  background: #175849;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+</style>

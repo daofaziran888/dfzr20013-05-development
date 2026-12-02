@@ -1,6 +1,6 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
+"""业务路由汇总：撤场交接专用路由先于通用资源路由注册，避免多段路径被动态模块路由截获。"""
 from __future__ import annotations
 
-from app.routers import resource
+from app.routers import resource, withdrawal
 
-ROUTERS = [resource]
+ROUTERS = [withdrawal, resource]
